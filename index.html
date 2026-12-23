@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#170b1b">
+  <title>Ashi, Will You Be My Partner? ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; --pink:#ff91b8; --lavender:#c5a0ec; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-width:320px; min-height:100vh; color:#fff5f8; font-family:"DM Sans",sans-serif; background:#100812; }
+    button { font:inherit; }
+    .page { min-height:100vh; display:flex; flex-direction:column; position:relative; overflow:hidden; isolation:isolate;
+      background:radial-gradient(ellipse at 50% 43%,rgba(116,44,91,.38),transparent 43%),
+      radial-gradient(ellipse at 10% 90%,rgba(86,39,91,.22),transparent 36%),linear-gradient(145deg,#100812,#1b0d20 52%,#100812); }
+    .glow { position:absolute; z-index:-1; width:340px;height:340px;border-radius:50%;filter:blur(100px);opacity:.2;pointer-events:none; }
+    .g1 { top:8%;left:-180px;background:#d34c91; } .g2 { right:-180px;bottom:8%;background:#7544b7; }
+    header,footer { width:min(1080px,calc(100% - 42px));margin:auto;display:flex;align-items:center;justify-content:space-between; }
+    header { min-height:76px;border-bottom:1px solid #ffffff18; }
+    .brand { font-weight:700;letter-spacing:.18em;font-size:13px; }.brand b { color:var(--pink);font-size:21px;margin-right:8px; }
+    .nav-note,footer { color:#f4dce766;font-size:9px;letter-spacing:.15em;text-transform:uppercase; }
+    main { flex:1;display:flex;align-items:center;justify-content:center;padding:46px 18px 38px;text-align:center; }
+    .content { width:min(760px,100%); }
+    .eyebrow { color:#f4a9c4;font-size:10px;font-weight:700;letter-spacing:.28em;display:flex;align-items:center;justify-content:center;gap:13px; }
+    .eyebrow:before,.eyebrow:after { content:"";width:28px;height:1px;background:#f4a9c488; }
+    .heart-orbit { width:150px;height:150px;margin:24px auto 12px;display:grid;place-items:center;position:relative; }
+    .orbit { position:absolute;inset:7px;border:1px solid #ffa9ca55;border-radius:50%;transform:rotateX(62deg) rotate(-25deg);animation:spin 13s linear infinite; }
+    .orbit.two { inset:18px;border-color:#c28ee255;animation-duration:17s;animation-direction:reverse; }
+    .core { width:72px;height:72px;border:1px solid #ffd3e288;border-radius:50%;display:grid;place-items:center;
+      background:linear-gradient(145deg,#f88ab0,#a84e91);box-shadow:0 0 48px #f6669e66,inset 0 1px 10px #ffffff55;font-size:34px;animation:pulse 2.2s infinite; }
+    .spark { position:absolute;color:#ffd2e1; }.s1 {top:5px;right:15px}.s2 {bottom:18px;left:4px;color:#d7a8ee;font-size:21px}
+    .intro { color:#ffe1edaa;font-size:13px;margin:12px 0 14px; }
+    h1 { font:600 clamp(42px,7.5vw,76px)/1.08 "Playfair Display",Georgia,serif;letter-spacing:-.045em;margin:0;color:#fff5f8; }
+    h1 span { display:block;color:var(--pink);font-style:italic; }
+    .copy { max-width:535px;margin:22px auto 0;color:#ffe9f1b0;font-size:15px;line-height:1.85; }
+    .actions { display:flex;justify-content:center;align-items:center;gap:13px;margin-top:30px; }
+    .yes,.no { min-height:52px;padding:0 26px;border-radius:999px;cursor:pointer;transition:.2s; }
+    .yes { border:1px solid #ffd5e988;background:linear-gradient(110deg,#f47ba6,#bc6ba9);color:#240d1a;font-weight:700;box-shadow:0 10px 34px #dd528f3d; }
+    .yes:hover { transform:translateY(-3px);box-shadow:0 15px 40px #dd528f66; }
+    .no { border:1px solid #ffe2ee38;background:#ffffff0b;color:#f8dce7; }
+    .no:hover { background:#ffffff1b; }
+    .hint { min-height:22px;margin:18px 0 0;color:#ffd8e799;font-size:12px; }
+    .signature { display:flex;justify-content:center;align-items:center;gap:8px;margin-top:40px;color:#ffe4ee77;font-size:9px;font-weight:700;letter-spacing:.2em; }
+    .signature b { color:var(--pink);font-size:13px; }
+    footer { min-height:60px;border-top:1px solid #ffffff18; }
+    .accepted { animation:reveal .65s ease both; }
+    .kicker { margin:8px 0 16px;color:#f6a5c2;font-size:10px;font-weight:700;letter-spacing:.25em; }
+    .promise { display:inline-block;margin:25px 0 0;padding:16px 34px 18px;border:1px solid #ffd0e233;border-radius:18px;background:#ffffff0b; }
+    .promise p { margin:7px 0 3px;color:#ffe9f1aa;font-size:12px; }.promise strong {font:24px "Playfair Display",serif;color:#ffe5ef}
+    .replay { display:block;margin:24px auto 0; }
+    .float-heart { position:absolute;bottom:-35px;left:var(--x);color:#ff97be2b;font-size:var(--size);animation:float var(--duration) linear var(--delay) infinite;pointer-events:none; }
+    .confetti { position:absolute;top:-30px;left:var(--x);color:hsl(var(--h),92%,76%);font-size:var(--size);animation:fall var(--duration) ease-in var(--delay) forwards;pointer-events:none; }
+    @keyframes spin {to{transform:rotateX(62deg) rotate(335deg)}}
+    @keyframes pulse {50%{transform:scale(1.09)}}
+    @keyframes float {0%{transform:translateY(0);opacity:0}12%{opacity:1}100%{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+    @keyframes fall {0%{transform:translateY(-5vh) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(110vh) rotate(520deg);opacity:0}}
+    @keyframes reveal {from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+    @media(max-width:600px) {
+      header,footer {width:calc(100% - 34px)} header{min-height:66px}.nav-note{max-width:145px;text-align:right;font-size:8px}
+      main{padding:40px 17px 34px}.heart-orbit{width:136px;height:136px}.core{width:66px;height:66px}
+      .copy{font-size:13px;line-height:1.75}.yes,.no{min-height:49px;padding:0 19px;font-size:13px}
+      footer{gap:10px;font-size:7px;letter-spacing:.09em}
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div id="ambient-hearts" aria-hidden="true"></div>
+    <header><div class="brand"><b>♥</b>A + K</div><div class="nav-note">A little question, a big feeling</div></header>
+    <main>
+      <section class="content" id="proposal">
+        <div class="eyebrow">JUST FOR YOU, ASHI</div>
+        <div class="heart-orbit" aria-hidden="true">
+          <div class="orbit"></div><div class="orbit two"></div><div class="core">♥</div>
+          <span class="spark s1">✦</span><span class="spark s2">✧</span>
+        </div>
+        <div id="question">
+          <p class="intro">Some questions deserve a beautiful moment…</p>
+          <h1>Ashi, will you<span>be my partner?</span></h1>
+          <p class="copy">I don’t need a perfect story. I just want the chance to write something beautiful with you — one smile, one memory, and one day at a time.</p>
+          <div class="actions">
+            <button class="yes" id="yes">Yes, always <span>♥</span></button>
+            <button class="no" id="no">No 🙈</button>
+          </div>
+          <p class="hint" id="hint" aria-live="polite">No pressure. Just answer from your heart. ♡</p>
+        </div>
+        <div id="accepted" class="accepted" hidden aria-live="polite">
+          <div class="kicker">YOU JUST MADE MY DAY</div>
+          <h1>It’s a <span>YES!</span></h1>
+          <p class="copy">Thank you, Ashi. Here’s to new memories, silly laughs, honest conversations, and choosing each other every day. ❤️</p>
+          <div class="promise"><div style="color:#ff8db3;font-size:22px">♥</div><p>With love,</p><strong>Kunal</strong></div>
+          <button class="yes replay" id="replay">Relive the moment ↻</button>
+        </div>
+        <div class="signature">MADE WITH <b>♥</b> BY KUNAL</div>
+      </section>
+    </main>
+    <footer><span>ONE QUESTION. A THOUSAND POSSIBILITIES.</span><span>© 2026 · A + K</span></footer>
+  </div>
+  <script>
+    const ambient = document.getElementById('ambient-hearts');
+    for (let i=0;i<16;i++) {
+      const heart=document.createElement('span');
+      heart.className='float-heart'; heart.textContent='♥';
+      heart.style.setProperty('--x',(i*6.5+2)+'%');
+      heart.style.setProperty('--size',(12+(i%4)*7)+'px');
+      heart.style.setProperty('--duration',(12+(i%5)*2)+'s');
+      heart.style.setProperty('--delay',(-i*1.4)+'s');
+      ambient.appendChild(heart);
+    }
+    const question=document.getElementById('question');
+    const accepted=document.getElementById('accepted');
+    const hint=document.getElementById('hint');
+    const noMessages=['Are you sure? 🥺','Ek baar aur soch lo… ❤️','Mera dil toh YES keh raha hai 🙈','Please? I promise to make you smile. 💗'];
+    let noCount=0;
+    document.getElementById('no').addEventListener('click',()=>{
+      hint.textContent=noMessages[Math.min(noCount,noMessages.length-1)];
+      noCount++;
+    });
+    function celebrate() {
+      for(let i=0;i<38;i++) {
+        const piece=document.createElement('span');
+        piece.className='confetti';piece.textContent='♥';
+        piece.style.setProperty('--x',(Math.random()*100)+'%');
+        piece.style.setProperty('--h',(325+Math.random()*65));
+        piece.style.setProperty('--size',(13+Math.random()*20)+'px');
+        piece.style.setProperty('--duration',(3+Math.random()*2)+'s');
+        piece.style.setProperty('--delay',(Math.random()*.7)+'s');
+        document.querySelector('.page').appendChild(piece);
+        setTimeout(()=>piece.remove(),6500);
+      }
+    }
+    document.getElementById('yes').addEventListener('click',()=>{
+      question.hidden=true;accepted.hidden=false;celebrate();
+    });
+    document.getElementById('replay').addEventListener('click',()=>{
+      accepted.hidden=true;question.hidden=false;noCount=0;
+      hint.textContent='No pressure. Just answer from your heart. ♡';
+    });
+  </script>
+</body>
+</html>
